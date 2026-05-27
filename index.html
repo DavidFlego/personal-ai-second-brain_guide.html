@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Athenaeum — A Field Guide to Your Personal AI Second Brain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Outfit:wght@300;400;500;600;700;800&family=Azeret+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EFE5CC;
+    --paper-2: #E5DBC0;
+    --paper-3: #DBD0B2;
+    --ink: #14181F;
+    --ink-2: #2A2F3A;
+    --ink-soft: #4A4F5A;
+    --terracotta: #B5512B;
+    --terracotta-deep: #8A3D20;
+    --sage: #3D5A4F;
+    --sage-soft: #6B8275;
+    --brass: #C9A961;
+    --cream: #F5EFDD;
+    --rule: #C9BFA6;
+    --shadow: 0 1px 0 rgba(20, 24, 31, 0.06);
+
+    --serif: 'Yeseva One', Georgia, serif;
+    --sans: 'Outfit', system-ui, -apple-system, sans-serif;
+    --mono: 'Azeret Mono', ui-monospace, 'SF Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.65;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(181, 81, 43, 0.025) 0, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(61, 90, 79, 0.03) 0, transparent 50%);
+  }
+
+  /* ============ MASTHEAD ============ */
+  .masthead {
+    background: var(--ink);
+    color: var(--cream);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 0 var(--terracotta), 0 4px 24px rgba(20, 24, 31, 0.15);
+  }
+
+  .masthead-inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 48px;
+    align-items: flex-start;
+    padding: 28px 56px 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .masthead-title {
+    font-family: var(--serif);
+    font-size: 54px;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    text-transform: uppercase;
+  }
+
+  .masthead-title em {
+    color: var(--terracotta);
+    font-style: normal;
+  }
+
+  .masthead-meta {
+    padding-top: 6px;
+    border-left: 1px solid rgba(245, 239, 221, 0.15);
+    padding-left: 24px;
+  }
+
+  .masthead-edition {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--terracotta);
+    margin-bottom: 10px;
+  }
+
+  .masthead-subtitle {
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(245, 239, 221, 0.75);
+    max-width: 360px;
+  }
+
+  .masthead-vol {
+    text-align: right;
+    padding-top: 6px;
+  }
+
+  .masthead-vol-num {
+    display: block;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+
+  .masthead-vol-tag {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: rgba(245, 239, 221, 0.45);
+    text-transform: uppercase;
+  }
+
+  /* ============ TABS ============ */
+  .tabs {
+    display: flex;
+    background: var(--paper-2);
+    padding: 0 56px;
+    border-top: 1px solid rgba(245, 239, 221, 0.08);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .tab {
+    background: transparent;
+    border: none;
+    padding: 18px 24px 16px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border-bottom: 2px solid transparent;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .tab-num {
+    font-size: 11px;
+    color: var(--terracotta);
+    font-weight: 600;
+  }
+
+  .tab:hover {
+    color: var(--ink);
+    background: rgba(20, 24, 31, 0.04);
+  }
+
+  .tab.active {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .tab.active .tab-num {
+    color: var(--terracotta);
+  }
+
+  /* ============ MAIN LAYOUT ============ */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 56px 120px;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fade 0.25s ease; }
+
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Section marker */
+  .section-mark {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-mark::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+    max-width: 120px;
+  }
+
+  /* Hero headline */
+  .hero {
+    font-family: var(--serif);
+    font-size: 88px;
+    line-height: 0.92;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+
+  .hero em {
+    color: var(--terracotta);
+    font-style: normal;
+  }
+
+  .hero-2 {
+    color: var(--sage);
+    font-style: normal;
+  }
+
+  .lede {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 720px;
+    margin-bottom: 56px;
+    font-weight: 400;
+  }
+
+  /* ============ SUB-TABS ============ */
+  .sub-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 48px;
+    padding-bottom: 0;
+  }
+
+  .sub-tab {
+    background: transparent;
+    border: none;
+    padding: 12px 18px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+
+  .sub-tab:hover { color: var(--ink); }
+
+  .sub-tab.active {
+    color: var(--ink);
+    border-bottom-color: var(--terracotta);
+    font-weight: 600;
+  }
+
+  .sub-panel { display: none; }
+  .sub-panel.active { display: block; animation: fade 0.2s ease; }
+
+  /* ============ CONTENT ELEMENTS ============ */
+  h2 {
+    font-family: var(--serif);
+    font-size: 34px;
+    line-height: 1.1;
+    color: var(--ink);
+    margin: 56px 0 20px;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+  }
+
+  h3 {
+    font-family: var(--sans);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 36px 0 14px;
+    letter-spacing: -0.005em;
+  }
+
+  h4 {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin: 28px 0 10px;
+  }
+
+  p {
+    margin-bottom: 18px;
+    max-width: 760px;
+    color: var(--ink-2);
+  }
+
+  strong { color: var(--ink); font-weight: 600; }
+
+  em { color: var(--sage); font-style: italic; }
+
+  a { color: var(--terracotta); text-decoration: underline; text-underline-offset: 3px; }
+
+  ul, ol {
+    margin: 16px 0 24px 24px;
+    color: var(--ink-2);
+    max-width: 760px;
+  }
+
+  ul li, ol li { margin-bottom: 8px; line-height: 1.6; }
+
+  ul li::marker { color: var(--terracotta); }
+  ol li::marker { color: var(--terracotta); font-family: var(--mono); font-weight: 500; }
+
+  /* Callout / card */
+  .card {
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--terracotta);
+    padding: 24px 28px;
+    margin: 28px 0;
+    border-radius: 2px;
+  }
+
+  .card-sage { border-left-color: var(--sage); }
+  .card-brass { border-left-color: var(--brass); }
+
+  .card-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--terracotta);
+    margin-bottom: 10px;
+  }
+
+  .card-sage .card-label { color: var(--sage); }
+  .card-brass .card-label { color: var(--terracotta-deep); }
+
+  /* Code block */
+  .code {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0;
+    margin: 28px 0;
+    border-radius: 2px;
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .code-label {
+    background: var(--ink-2);
+    color: var(--terracotta);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    padding: 10px 22px;
+    border-bottom: 1px solid rgba(245, 239, 221, 0.08);
+  }
+
+  .code pre {
+    padding: 22px;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .code .c-key { color: var(--brass); }
+  .code .c-str { color: #B7D4B0; }
+  .code .c-com { color: rgba(245, 239, 221, 0.4); font-style: italic; }
+  .code .c-fn { color: #E8C079; }
+  .code .c-acc { color: var(--terracotta); }
+
+  /* Pull quote */
+  .pull {
+    font-family: var(--serif);
+    font-size: 28px;
+    line-height: 1.25;
+    color: var(--ink);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 32px 0;
+    margin: 40px 0;
+    max-width: 760px;
+  }
+
+  .pull cite {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--terracotta);
+    margin-top: 16px;
+  }
+
+  /* Two-column */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin: 28px 0;
+  }
+
+  .col-card {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    padding: 24px;
+    border-radius: 2px;
+  }
+
+  .col-card h4 { margin-top: 0; }
+
+  /* Comparison table */
+  .matrix {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 28px 0;
+    font-size: 14px;
+    border: 1px solid var(--rule);
+    background: var(--cream);
+  }
+
+  .matrix thead th {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 2px solid var(--terracotta);
+  }
+
+  .matrix tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+
+  .matrix tbody tr:last-child td { border-bottom: none; }
+  .matrix tbody tr:hover { background: var(--paper-2); }
+
+  .matrix .tool-name {
+    font-weight: 600;
+    color: var(--ink);
+    font-family: var(--sans);
+  }
+
+  /* Pill / tag */
+  .pill {
+    display: inline-block;
+    background: var(--paper-3);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-right: 6px;
+    margin-bottom: 4px;
+  }
+
+  .pill-sage { background: var(--sage); color: var(--cream); }
+  .pill-terra { background: var(--terracotta); color: var(--cream); }
+  .pill-brass { background: var(--brass); color: var(--ink); }
+
+  /* Accordion */
+  .az-intro {
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--sage);
+    padding: 28px 32px;
+    margin: 32px 0;
+  }
+
+  .az-intro h3 { margin-top: 0; }
+
+  .az-list {
+    margin: 32px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .az-item {
+    border-bottom: 1px solid var(--rule);
+    background: transparent;
+  }
+
+  .az-head {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 8px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .az-head:hover { background: rgba(20, 24, 31, 0.03); }
+
+  .az-step {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cream);
+    background: var(--terracotta);
+    padding: 4px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+  }
+
+  .az-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--ink);
+    flex: 1;
+    line-height: 1.2;
+  }
+
+  .az-chev {
+    font-family: var(--mono);
+    color: var(--terracotta);
+    font-size: 18px;
+    transition: transform 0.2s ease;
+  }
+
+  .az-item.open .az-chev { transform: rotate(45deg); }
+
+  .az-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    padding: 0 8px;
+  }
+
+  .az-item.open .az-body {
+    max-height: 3000px;
+    padding: 0 8px 28px;
+  }
+
+  /* Hr */
+  hr.rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 56px 0;
+    position: relative;
+  }
+  hr.rule::after {
+    content: "❦";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--paper);
+    padding: 0 14px;
+    color: var(--terracotta);
+    font-size: 18px;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--ink);
+    color: rgba(245, 239, 221, 0.65);
+    padding: 48px 56px 56px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-top: 2px solid var(--terracotta);
+  }
+
+  footer .foot-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  footer strong { color: var(--cream); }
+
+  /* Definition list (glossary) */
+  .glossary {
+    margin: 24px 0;
+  }
+
+  .gloss-item {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+  }
+
+  .gloss-term {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--terracotta);
+    padding-top: 2px;
+  }
+
+  .gloss-def {
+    font-size: 15px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .masthead-inner {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 20px 24px;
+    }
+    .masthead-title { font-size: 36px; }
+    .masthead-meta { border-left: none; padding-left: 0; }
+    .masthead-vol { text-align: left; }
+    .tabs {
+      padding: 0 16px;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+    }
+    .tab { padding: 14px 14px 12px; font-size: 11px; }
+    main { padding: 40px 24px 80px; }
+    .hero { font-size: 48px; }
+    h2 { font-size: 26px; }
+    .two-col { grid-template-columns: 1fr; }
+    .gloss-item { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <h1 class="masthead-title">THE<br>ATHEN<em>&AElig;</em>UM</h1>
+    <div class="masthead-meta">
+      <span class="masthead-edition">A FIELD GUIDE / 2026</span>
+      <p class="masthead-subtitle">Building a personal AI second brain that actually remembers what matters &mdash; and helps you find it again.</p>
+    </div>
+    <div class="masthead-vol">
+      <span class="masthead-vol-num">VOL. 11 &mdash; SECOND BRAIN</span>
+      <span class="masthead-vol-tag">AI LEARNING SERIES</span>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" onclick="switchTab('foundations', this)"><span class="tab-num">01</span> FOUNDATIONS</button>
+    <button class="tab" onclick="switchTab('stack', this)"><span class="tab-num">02</span> THE STACK</button>
+    <button class="tab" onclick="switchTab('patterns', this)"><span class="tab-num">03</span> PATTERNS</button>
+    <button class="tab" onclick="switchTab('workflows', this)"><span class="tab-num">04</span> WORKFLOWS</button>
+    <button class="tab" onclick="switchTab('build', this)"><span class="tab-num">05</span> THE BUILD</button>
+    <button class="tab" onclick="switchTab('reference', this)"><span class="tab-num">06</span> REFERENCE</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ================== TAB 1: FOUNDATIONS ================== -->
+<section id="foundations" class="tab-panel active">
+  <div class="section-mark">&sect;01 / FOUNDATIONS</div>
+  <h1 class="hero">REMEMBER WHAT YOU READ.<br><em>FIND</em> WHAT YOU <em class="hero-2">NEED.</em></h1>
+  <p class="lede">A Second Brain is an external system you use to capture, organize, and retrieve everything that crosses your desk &mdash; meeting notes, half-formed ideas, articles you intend to act on, project decisions, recipes, voice memos at 2&thinsp;am. The "AI" part is what's new: large language models turn that pile into something you can ask questions of instead of merely search through.</p>
+
+  <div class="sub-tabs" data-group="found">
+    <button class="sub-tab active" onclick="switchSub('found', 'f-what', this)">What &amp; Why</button>
+    <button class="sub-tab" onclick="switchSub('found', 'f-code', this)">The CODE Method</button>
+    <button class="sub-tab" onclick="switchSub('found', 'f-para', this)">The PARA System</button>
+    <button class="sub-tab" onclick="switchSub('found', 'f-ai', this)">The AI Difference</button>
+  </div>
+
+  <div id="f-what" class="sub-panel active">
+    <h2>The problem this solves</h2>
+    <p>Your biological brain is brilliant at thinking and terrible at remembering. It loses the title of the book a colleague recommended last Tuesday, misplaces the framework you sketched on a napkin, and forgets that you already solved this exact problem nine months ago. The cost is invisible &mdash; you re-think the same thoughts, re-research the same questions, and rebuild context you've already paid for once.</p>
+
+    <p>A <strong>Second Brain</strong> is the external memory that fixes this. The term was popularised by Tiago Forte in his 2022 book <em>Building a Second Brain</em>, but the idea is older &mdash; Renaissance scholars kept "commonplace books," Darwin kept a notebook for every idea, and modern researchers have called it a Zettelkasten ("slip-box"). What's new in 2026 is the engine on top.</p>
+
+    <h3>What counts as a Second Brain?</h3>
+    <p>At minimum, three capabilities:</p>
+    <ul>
+      <li><strong>Capture</strong> &mdash; a fast, friction-free way to get something out of your head and into the system, on any device, in any format (text, voice, photo, link).</li>
+      <li><strong>Retrieve</strong> &mdash; the ability to find what you put in, even when you've forgotten the exact words you used. This is where AI changes the game.</li>
+      <li><strong>Synthesise</strong> &mdash; the ability to combine notes across time and topic into something new: a draft, a decision, an answer.</li>
+    </ul>
+
+    <p>If your system can't do all three reasonably well, it's a graveyard, not a brain.</p>
+
+    <div class="card">
+      <div class="card-label">PLAIN ENGLISH</div>
+      <p>Think of your Second Brain as a personal librarian who has read everything you have ever sent them and remembers it perfectly. You don't have to know which shelf the answer is on &mdash; you describe what you're looking for, and they bring it to you.</p>
+    </div>
+
+    <h3>Who actually needs one?</h3>
+    <p>Almost anyone who works with ideas: researchers, writers, consultants, designers, founders, students, knowledge workers of every flavour. The bar is lower than people assume. You don't need a "system" the way productivity influencers describe it &mdash; you need a place that reliably holds the things you'd otherwise lose.</p>
+
+    <div class="pull">
+      "Your mind is for having ideas, not holding them."
+      <cite>&mdash; David Allen, <em>Getting Things Done</em></cite>
+    </div>
+
+    <h3>Why "AI" makes this newly worth doing</h3>
+    <p>Personal knowledge tools have existed for decades. Evernote launched in 2008. Notion arrived in 2016. People built diligent systems and then abandoned them, because the retrieval cost was too high &mdash; you'd type four search queries trying to find the thing you half-remembered writing, give up, and Google it instead.</p>
+    <p>Large language models close the retrieval gap. You can now ask "what did I think about pricing when we discussed it last quarter?" and get an answer drawn from your own notes. You can ask the system to summarise everything you've ever read about onboarding. You can have it surface forgotten ideas that connect to today's problem. That's the leap.</p>
+  </div>
+
+  <div id="f-code" class="sub-panel">
+    <h2>The CODE method</h2>
+    <p>CODE is Tiago Forte's four-step loop for moving information through your Second Brain. It's not a tool &mdash; it's a verb sequence. Most Second Brain systems fail because users do step one obsessively and skip the other three.</p>
+
+    <div class="two-col">
+      <div class="col-card">
+        <h4>C &mdash; Capture</h4>
+        <p>Grab anything that resonates, the moment it does. A highlight from an article, a quote from a podcast, a screenshot from Slack, a voice memo on a walk. Low friction is the only thing that matters. If capture takes more than ten seconds, you won't do it.</p>
+      </div>
+      <div class="col-card">
+        <h4>O &mdash; Organise</h4>
+        <p>Sort captured material by where it's useful, not where it came from. The PARA system (next tab) is the most common way to do this. The key idea: organise for action, not for archival.</p>
+      </div>
+      <div class="col-card">
+        <h4>D &mdash; Distill</h4>
+        <p>Compress raw notes into something you can re-encounter quickly. Bold the key sentence. Write a one-line summary. Highlight the highlight. Future-you should be able to grasp the value in five seconds, not five minutes.</p>
+      </div>
+      <div class="col-card">
+        <h4>E &mdash; Express</h4>
+        <p>Use the notes to make something real &mdash; a blog post, a decision, an email, a slide, a code snippet. Express is where the Second Brain pays you back. Capture without Express is hoarding.</p>
+      </div>
+    </div>
+
+    <div class="card card-brass">
+      <div class="card-label">COMMON MISTAKE</div>
+      <p>Beginners obsess over Capture and Organise, which feels productive but produces nothing. The leverage is in Distill and Express. If you have to choose, capture less and express more. A 200-note vault you actually use beats a 20,000-note vault you don't.</p>
+    </div>
+
+    <h3>Where AI accelerates each step</h3>
+    <ul>
+      <li><strong>Capture</strong> &mdash; voice-to-text on phones, browser clippers, "highlight to save" tools like Readwise.</li>
+      <li><strong>Organise</strong> &mdash; auto-tagging, semantic clustering, AI-suggested links between notes you'd never have connected manually.</li>
+      <li><strong>Distill</strong> &mdash; one-click "summarise this in three bullets" or "extract the key claims."</li>
+      <li><strong>Express</strong> &mdash; chat over your own vault: "draft a 400-word LinkedIn post based on everything I've written about pricing experiments this year."</li>
+    </ul>
+  </div>
+
+  <div id="f-para" class="sub-panel">
+    <h2>The PARA system</h2>
+    <p>PARA is the most widely-used scheme for <em>where to put a note</em>. Every piece of information you save belongs to exactly one of four buckets, ordered by actionability.</p>
+
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th style="width: 140px;">Bucket</th>
+          <th>What goes in</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tool-name">P &mdash; Projects</td>
+          <td>Things with a deadline and a defined end. "Done" is achievable.</td>
+          <td>"Launch v2 onboarding by June 30"</td>
+        </tr>
+        <tr>
+          <td class="tool-name">A &mdash; Areas</td>
+          <td>Ongoing responsibilities with no end date &mdash; standards to maintain.</td>
+          <td>"Health," "Finances," "Team management"</td>
+        </tr>
+        <tr>
+          <td class="tool-name">R &mdash; Resources</td>
+          <td>Topics of interest &mdash; reference material you'd want to find later.</td>
+          <td>"Pricing psychology," "Italian cooking," "RAG architecture"</td>
+        </tr>
+        <tr>
+          <td class="tool-name">A &mdash; Archives</td>
+          <td>Inactive items from the other three buckets. Not deleted &mdash; just out of sight.</td>
+          <td>Last quarter's completed project folder</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Why this ordering matters</h3>
+    <p>Forte's central insight is that information is most useful when it lives next to the work it supports. A note about pricing psychology is more valuable inside the "Q2 Pricing Experiment" project folder than buried in a generic "Marketing" folder. So when you capture a note, ask: <em>which Project will this help first?</em> If none, then which Area? If still none, then it's a Resource. Move things forward through the buckets as their purpose changes.</p>
+
+    <div class="card card-sage">
+      <div class="card-label">WHY THIS WORKS WITH AI</div>
+      <p>AI doesn't care about your folder structure &mdash; it can find a note by meaning regardless of where it lives. But humans still need scaffolding to know what they're working on right now. PARA gives the human side the lightest structure that still works, while AI handles the cross-cutting retrieval.</p>
+    </div>
+
+    <h3>PARA is not a religion</h3>
+    <p>Plenty of successful Second Brains use different schemes &mdash; Johnny Decimal, pure tag systems, Zettelkasten unique IDs, or no structure at all. PARA happens to be a good default because it's simple enough to actually follow. Pick something and stick with it for a quarter before judging it.</p>
+  </div>
+
+  <div id="f-ai" class="sub-panel">
+    <h2>What changes when you add AI</h2>
+    <p>Pre-2023, a Second Brain was essentially a personal search engine over notes you'd written. It worked when you remembered the keywords, and failed otherwise. AI changes three things in the loop.</p>
+
+    <h3>1. Retrieval becomes conversational</h3>
+    <p>Instead of typing keywords and scanning results, you ask in plain language. "Find the thing I read about cohort retention &mdash; I think it was a substack post, maybe February" returns something useful. The model is doing <em>semantic search</em>: matching on meaning, not exact words. (More on how this works in <strong>Patterns &rarr; RAG-on-Notes</strong>.)</p>
+
+    <h3>2. Synthesis becomes cheap</h3>
+    <p>"Summarise the last six months of my journal entries about anxiety" is now a one-prompt task, not a weekend project. So is "compare what these three articles say about pricing." Anything that used to require re-reading is now a generation step.</p>
+
+    <h3>3. Connection-finding becomes automatic</h3>
+    <p>Tools like Obsidian's Smart Connections or Mem's "related notes" surface links between ideas you'd never have noticed manually. Two notes written six months apart can suddenly be flagged as belonging together because they're semantically close.</p>
+
+    <div class="card">
+      <div class="card-label">THE TRADE</div>
+      <p>You're getting magic in exchange for putting your private notes through a large language model. Some tools run locally and never send your data anywhere (Obsidian + local LLMs). Some send embeddings only. Some send full note contents to a cloud API. Decide what you're comfortable with <em>before</em> you pick a tool. The <strong>Reference &rarr; Costs &amp; Privacy</strong> tab has a full breakdown.</p>
+    </div>
+
+    <h3>What hasn't changed</h3>
+    <ul>
+      <li>You still need to capture things. AI can't summarise notes you never took.</li>
+      <li>You still need to express things. AI can help you draft, but you have to ship.</li>
+      <li>Garbage in, garbage out. If your notes are vague stubs, the model produces vague answers.</li>
+    </ul>
+    <p>AI raised the ceiling on what a Second Brain can do. It did not lower the floor on what you need to put in.</p>
+  </div>
+</section>
+
+<!-- ================== TAB 2: THE STACK ================== -->
+<section id="stack" class="tab-panel">
+  <div class="section-mark">&sect;02 / THE STACK</div>
+  <h1 class="hero">EVERY TOOL<br>MAKES <em>A TRADE.</em></h1>
+  <p class="lede">There is no "best" Second Brain tool. There are five archetypes, each optimised for a different combination of capture speed, structure, privacy, AI depth, and price. Pick the archetype that matches how you actually work, then pick the tool inside that archetype.</p>
+
+  <div class="sub-tabs" data-group="stack">
+    <button class="sub-tab active" onclick="switchSub('stack', 's-all', this)">All-in-One</button>
+    <button class="sub-tab" onclick="switchSub('stack', 's-link', this)">Linked-Thought</button>
+    <button class="sub-tab" onclick="switchSub('stack', 's-res', this)">Research-Native</button>
+    <button class="sub-tab" onclick="switchSub('stack', 's-local', this)">Local &amp; Custom</button>
+    <button class="sub-tab" onclick="switchSub('stack', 's-cmp', this)">Side-by-Side</button>
+  </div>
+
+  <div id="s-all" class="sub-panel active">
+    <h2>All-in-one workspaces</h2>
+    <p>These tools want to be your Second Brain <em>and</em> your project tracker, wiki, and team workspace. The win is consolidation &mdash; one app for personal notes, shared docs, and tasks. The cost is that none of those jobs gets the deep, opinionated treatment a specialist tool would give.</p>
+
+    <h3>Notion &mdash; with Notion AI</h3>
+    <p>The most popular knowledge tool in the world. Block-based editor, infinitely nestable pages, databases that can be views, calendars, kanban, or galleries. <strong>Notion AI</strong> is a paid add-on (~$10/month) that lives inside every block: highlight text and ask it to summarise, expand, translate, change tone, or extract action items. Notion AI Q&amp;A can search across your entire workspace.</p>
+    <p><strong>Best for:</strong> people who want one tool for personal notes <em>and</em> project work, and don't mind block-based editing. Teams already on Notion get AI for almost free.</p>
+    <p><strong>Watch out:</strong> Notion's database-everywhere approach can become a structure-procrastination trap. Capture friction is higher than dedicated note tools &mdash; getting from "thought" to "saved" takes more clicks.</p>
+    <span class="pill pill-terra">$10/mo + AI add-on</span><span class="pill">Cloud</span><span class="pill">Block-based</span><span class="pill">Strong databases</span>
+
+    <h3>Mem</h3>
+    <p>Self-styled as the "AI-native Notion alternative." The pitch: stop organising. You just write notes, and Mem auto-surfaces the related ones as you type. Tags, backlinks, and structure exist but are optional &mdash; the AI is meant to do the filing for you.</p>
+    <p><strong>Best for:</strong> people who resent organising notes and want the system to do that work. Frequent capturers whose pile would otherwise become unsearchable.</p>
+    <p><strong>Watch out:</strong> at $14.99/month it's the priciest in the category, and "trust the AI" works less well when your vault is small (it has nothing to relate things to). Less mature than Notion as a general workspace.</p>
+    <span class="pill pill-terra">$14.99/mo</span><span class="pill">Cloud</span><span class="pill">Auto-organise</span><span class="pill">AI-first</span>
+  </div>
+
+  <div id="s-link" class="sub-panel">
+    <h2>Linked-thought tools</h2>
+    <p>This family is descended from the Zettelkasten tradition: small, atomic notes connected by explicit links. The thesis is that <em>connections</em> are where insight lives &mdash; not in any individual note. Tools in this category surface backlinks (which other notes link <em>to</em> this one) and offer graph views.</p>
+
+    <h3>Obsidian</h3>
+    <p>The category leader. Your notes are plain Markdown files in a local folder &mdash; you own them outright. Obsidian itself is free for personal use; cloud sync is paid. The killer feature is the <strong>plugin ecosystem</strong>: over 2,000 community plugins extend it, including several AI ones.</p>
+    <ul>
+      <li><strong>Smart Connections</strong> &mdash; finds semantically similar notes, runs locally (no data leaves your machine) or via API. Excellent for discovery.</li>
+      <li><strong>Copilot for Obsidian</strong> &mdash; ChatGPT-style chat panel that can use your vault as context. Bring your own API key (OpenAI, Anthropic, local Ollama).</li>
+      <li><strong>Text Generator</strong> &mdash; in-line generation for ideas, summaries, outlines. Free, open source.</li>
+    </ul>
+    <p><strong>Best for:</strong> people who want full ownership of their notes, are comfortable installing plugins, and care about long-term portability. Plain text in 2026 will still open in 2046.</p>
+    <p><strong>Watch out:</strong> Obsidian's blank-slate flexibility is paralysing for some. You'll spend a Saturday picking plugins instead of writing.</p>
+    <span class="pill pill-sage">Free (Sync $4/mo)</span><span class="pill">Local-first</span><span class="pill">Plugins</span><span class="pill">Markdown</span>
+
+    <h3>Reflect</h3>
+    <p>"A Second Brain for note-taking" &mdash; opinionated, fast, end-to-end encrypted. Daily notes are the default; everything you capture goes into today's note and links out from there. Built-in AI (GPT-4-class) can answer questions over your vault, summarise notes, and expand ideas.</p>
+    <p><strong>Best for:</strong> writers and people who want a polished daily-notes workflow with privacy by default. End-to-end encryption is rare in this category.</p>
+    <p><strong>Watch out:</strong> closed ecosystem, no plugin marketplace, smaller community than Obsidian. If you outgrow it, export is straightforward (Markdown), but you'll lose the AI chat history.</p>
+    <span class="pill pill-terra">$10/mo</span><span class="pill pill-sage">E2E encrypted</span><span class="pill">Daily notes</span><span class="pill">AI built-in</span>
+
+    <h3>Roam Research, Logseq, RemNote</h3>
+    <p>Three more in this family, each with a slight twist. <strong>Roam</strong> popularised the bidirectional-link movement in 2020 and is still beloved by power users (~$15/month). <strong>Logseq</strong> is open-source, local-first, outliner-style, free. <strong>RemNote</strong> blends notes with spaced-repetition flashcards &mdash; popular with students. AI features in all three are catching up but still feel bolted-on compared to Reflect.</p>
+  </div>
+
+  <div id="s-res" class="sub-panel">
+    <h2>Research-native tools</h2>
+    <p>These don't try to be your personal Second Brain. They sit alongside it, optimised for a specific job: making sense of a defined corpus of sources.</p>
+
+    <h3>NotebookLM (Google)</h3>
+    <p>You upload up to 50 sources (PDFs, Google Docs, YouTube transcripts, web pages, slides, audio &mdash; 300 on the paid tier) into a "notebook." NotebookLM then becomes an expert on <em>only those sources</em>. You can chat with it, generate study guides, mind maps, flashcards, FAQs, and the now-famous <strong>Audio Overviews</strong>: two AI hosts having a 10-minute podcast discussion of your material. There's a paid tier with higher limits, but the free tier is generous for personal use.</p>
+    <p><strong>Best for:</strong> deep dives into a finite set of material. Reading a book, preparing for an interview, getting briefed on a new domain, studying for an exam.</p>
+    <p><strong>Watch out:</strong> NotebookLM is not a place to capture life-long notes. Notebooks are siloed &mdash; you can't ask one notebook about content in another. Use it as a research workstation, not a brain.</p>
+    <span class="pill pill-sage">Free (Plus $20/mo)</span><span class="pill">Cloud</span><span class="pill">Source-grounded</span><span class="pill">Audio Overviews</span>
+
+    <h3>Readwise &amp; Readwise Reader</h3>
+    <p>Not a Second Brain itself &mdash; a pipeline into one. Readwise syncs your highlights from Kindle, Apple Books, articles, podcasts, and YouTube transcripts and pushes them into Notion, Obsidian, or Roam automatically. Reader is its in-house read-it-later app with AI highlighting (it can suggest what's worth saving) and AI ghostreading (chat with whatever you're reading).</p>
+    <p><strong>Best for:</strong> people who read a lot and want the gems to land in their vault automatically.</p>
+    <span class="pill pill-terra">$9.99/mo</span><span class="pill">Bridge</span><span class="pill">AI highlights</span>
+
+    <h3>ChatGPT Projects / Claude Projects</h3>
+    <p>Both ChatGPT and Claude let you create a "Project" with persistent custom instructions and a small set of attached documents. The chat inside the project knows about those docs. It's not a true Second Brain &mdash; the document set is capped (Claude allows ~200K tokens of project context) &mdash; but for focused work like "everything related to my Q3 sales motion," it's a low-effort alternative to setting up a proper vault.</p>
+  </div>
+
+  <div id="s-local" class="sub-panel">
+    <h2>Local-first &amp; custom RAG</h2>
+    <p>If you care about privacy, want full control, or like building, you can run the whole Second Brain locally. The pieces have gotten dramatically easier in the last two years.</p>
+
+    <h3>The stack, briefly</h3>
+    <ol>
+      <li><strong>Notes</strong> in plain text or Markdown (Obsidian works perfectly here).</li>
+      <li><strong>Embeddings</strong> &mdash; turn each note into a vector of numbers that captures its meaning. Local models like <code>nomic-embed-text</code> or <code>bge-small</code> are good enough.</li>
+      <li><strong>Vector store</strong> &mdash; somewhere to keep those embeddings. SQLite + a vector extension, Chroma, Qdrant, or LanceDB all run on a laptop.</li>
+      <li><strong>LLM</strong> &mdash; the model that reads retrieved chunks and answers your question. Run locally via <strong>Ollama</strong> (Llama 3.x, Mistral, Qwen), or call an API (Claude, GPT-4o-mini).</li>
+      <li><strong>Glue</strong> &mdash; a small script or framework (LangChain, LlamaIndex, or raw Python) that does: query &rarr; embed &rarr; retrieve top-k notes &rarr; stuff into prompt &rarr; generate.</li>
+    </ol>
+
+    <div class="code">
+      <div class="code-label">MINIMAL LOCAL RAG &mdash; PYTHON / OLLAMA</div>
+      <pre><span class="c-com"># pip install chromadb ollama sentence-transformers</span>
+<span class="c-key">import</span> chromadb, ollama
+<span class="c-key">from</span> sentence_transformers <span class="c-key">import</span> SentenceTransformer
+
+embedder = SentenceTransformer(<span class="c-str">"all-MiniLM-L6-v2"</span>)
+client   = chromadb.PersistentClient(path=<span class="c-str">"./brain"</span>)
+notes    = client.get_or_create_collection(<span class="c-str">"vault"</span>)
+
+<span class="c-com"># 1. INDEX  --  run once per new/changed note</span>
+<span class="c-key">def</span> <span class="c-fn">index</span>(note_id, text):
+    vec = embedder.encode(text).tolist()
+    notes.upsert(ids=[note_id], embeddings=[vec], documents=[text])
+
+<span class="c-com"># 2. ASK  --  semantic retrieval + local LLM</span>
+<span class="c-key">def</span> <span class="c-fn">ask</span>(question):
+    q_vec   = embedder.encode(question).tolist()
+    hits    = notes.query(query_embeddings=[q_vec], n_results=<span class="c-acc">5</span>)
+    context = <span class="c-str">"\n---\n"</span>.join(hits[<span class="c-str">"documents"</span>][<span class="c-acc">0</span>])
+    reply   = ollama.chat(model=<span class="c-str">"llama3.2"</span>, messages=[
+        {<span class="c-str">"role"</span>: <span class="c-str">"system"</span>, <span class="c-str">"content"</span>:
+         <span class="c-str">"Answer ONLY from the notes provided. If unsure, say so."</span>},
+        {<span class="c-str">"role"</span>: <span class="c-str">"user"</span>, <span class="c-str">"content"</span>:
+         <span class="c-key">f</span><span class="c-str">"NOTES:\n{context}\n\nQUESTION: {question}"</span>}
+    ])
+    <span class="c-key">return</span> reply[<span class="c-str">"message"</span>][<span class="c-str">"content"</span>]
+</pre>
+    </div>
+
+    <p>About sixty lines of Python and you have a private, local Second Brain that never sends a byte off your machine. We walk through this end-to-end in <strong>The Build</strong>.</p>
+
+    <h3>When custom is worth it</h3>
+    <ul>
+      <li><strong>Privacy non-negotiable</strong> &mdash; therapy notes, medical journals, legal work, anything you cannot put in a third-party cloud.</li>
+      <li><strong>Specific behaviour</strong> &mdash; you want the model to always answer in a particular voice, format, or domain, and off-the-shelf tools won't bend that far.</li>
+      <li><strong>You enjoy building</strong> &mdash; if tinkering is the point, the custom stack is more fun than any product.</li>
+    </ul>
+
+    <div class="card card-brass">
+      <div class="card-label">HONEST TRADE</div>
+      <p>Custom RAG is rewarding to build and a chore to maintain. You'll wake up six months in and find your embedding model is stale, Ollama updated and broke your script, and you haven't added a feature since launch. For most people most of the time, a good off-the-shelf tool wins on opportunity cost.</p>
+    </div>
+  </div>
+
+  <div id="s-cmp" class="sub-panel">
+    <h2>Side-by-side</h2>
+    <p>The same fields, scored by feel after extended use. "AI depth" means how natively AI is woven in, not how clever the model is. "Capture speed" measures time from "thought" to "saved."</p>
+
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>Cost</th>
+          <th>Capture</th>
+          <th>AI depth</th>
+          <th>Privacy</th>
+          <th>Lock-in risk</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="tool-name">Notion + AI</td><td>$10 + $10 AI</td><td>Medium</td><td>High</td><td>Cloud</td><td>High</td></tr>
+        <tr><td class="tool-name">Mem</td><td>$14.99</td><td>Fast</td><td>Very high</td><td>Cloud</td><td>High</td></tr>
+        <tr><td class="tool-name">Obsidian + plugins</td><td>Free + sync</td><td>Fast</td><td>Choose your own</td><td>Local</td><td>None (Markdown)</td></tr>
+        <tr><td class="tool-name">Reflect</td><td>$10</td><td>Very fast</td><td>High</td><td>E2E encrypted</td><td>Medium</td></tr>
+        <tr><td class="tool-name">Roam</td><td>$15</td><td>Fast</td><td>Medium</td><td>Cloud</td><td>Medium</td></tr>
+        <tr><td class="tool-name">Logseq</td><td>Free</td><td>Fast</td><td>Low (plugins)</td><td>Local</td><td>None</td></tr>
+        <tr><td class="tool-name">NotebookLM</td><td>Free / $20</td><td>N/A</td><td>Source-grounded</td><td>Cloud (Google)</td><td>N/A &mdash; not a vault</td></tr>
+        <tr><td class="tool-name">Custom RAG</td><td>Time</td><td>Whatever you build</td><td>Full control</td><td>Total</td><td>None</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card">
+      <div class="card-label">A USABLE DEFAULT</div>
+      <p>If you're starting today and don't know which to pick: <strong>Obsidian + Smart Connections + Readwise</strong>. Free or cheap, your notes are yours forever (Markdown files in a folder), the AI plugin gives you semantic retrieval, and Readwise feeds it your reading automatically. If you outgrow it, you migrate by copying a folder. If you don't outgrow it, you've still got the best of the category.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================== TAB 3: PATTERNS ================== -->
+<section id="patterns" class="tab-panel">
+  <div class="section-mark">&sect;03 / PATTERNS</div>
+  <h1 class="hero">NAMED MOVES<br>YOU'LL <em>REUSE.</em></h1>
+  <p class="lede">Patterns are the verbs of a Second Brain. They're the small, repeatable moves that turn a pile of notes into a working system. Learn six and you'll have most of what people who "have a Second Brain" actually do.</p>
+
+  <div class="sub-tabs" data-group="pat">
+    <button class="sub-tab active" onclick="switchSub('pat', 'p-cap', this)">Capture-First</button>
+    <button class="sub-tab" onclick="switchSub('pat', 'p-atom', this)">Atomic Notes</button>
+    <button class="sub-tab" onclick="switchSub('pat', 'p-daily', this)">Daily Notes</button>
+    <button class="sub-tab" onclick="switchSub('pat', 'p-link', this)">Linked Thinking</button>
+    <button class="sub-tab" onclick="switchSub('pat', 'p-rag', this)">RAG-on-Notes</button>
+    <button class="sub-tab" onclick="switchSub('pat', 'p-prog', this)">Progressive Summary</button>
+  </div>
+
+  <div id="p-cap" class="sub-panel active">
+    <h2>Capture-first</h2>
+    <p>One rule: <strong>get the thought out of your head in under ten seconds, no matter where you are</strong>. Organising can happen later. Tagging can happen later. Beautiful formatting can never happen. Capture must be one tap, one keyboard shortcut, or one voice command away.</p>
+
+    <h3>What "capture-first" looks like in practice</h3>
+    <ul>
+      <li><strong>Phone</strong> &mdash; a home-screen shortcut that opens your vault's daily note directly, cursor in position. Or a voice memo that auto-transcribes to your inbox.</li>
+      <li><strong>Desktop</strong> &mdash; a global hotkey that pops up a tiny note-capture window over whatever you're working on, then disappears.</li>
+      <li><strong>Browser</strong> &mdash; a clipper extension (Obsidian Web Clipper, Notion Web Clipper, Readwise) that saves the page with one click.</li>
+      <li><strong>Slack/iMessage</strong> &mdash; a personal channel or self-DM you fire thoughts into; sync to your vault later.</li>
+    </ul>
+
+    <div class="code">
+      <div class="code-label">CAPTURE TEMPLATE &mdash; INBOX NOTE</div>
+      <pre><span class="c-com"># Inbox &mdash; 2026-05-24 14:08</span>
+
+<span class="c-acc">Source:</span> conversation with Sam
+<span class="c-acc">Type:</span> idea
+
+Pricing experiments could be structured as
+"willingness-to-pay surveys" rather than
+A/B tests &mdash; cheaper to run, faster signal,
+but lower fidelity. Look into Van Westendorp.
+
+<span class="c-acc">Next step:</span> read Van Westendorp methodology
+</pre>
+    </div>
+
+    <p>The template is optional. The point is to have one place that's always "inbox" so future-you knows where to look. Then a weekly review (next tab over) pulls inbox items into their right homes.</p>
+
+    <div class="card card-brass">
+      <div class="card-label">WHAT KILLS CAPTURE</div>
+      <p>Three things, in order: requiring a category at capture time, forcing a title, and demanding you remember which folder it belongs in. Any one of these adds enough friction that you'll stop. Build a system that accepts a sentence with no metadata and is happy.</p>
+    </div>
+  </div>
+
+  <div id="p-atom" class="sub-panel">
+    <h2>Atomic notes</h2>
+    <p>A pattern from the Zettelkasten tradition. The rule: <strong>one note, one idea</strong>. Not one note per article you read &mdash; one note per <em>claim</em> the article makes. Not one note per meeting &mdash; one note per decision the meeting produced.</p>
+
+    <h3>Why atomic</h3>
+    <p>Because reusable knowledge is at the level of ideas, not the level of containers. The "great pricing article" you read in 2024 might contain six useful ideas, only one of which you need today. If they're each their own note, you can link to that one, build on it, or summon it in a search. If they're trapped inside a long meeting note titled "2024-08-14 calls," they're invisible to your future self.</p>
+
+    <h3>Naming atomic notes</h3>
+    <p>Title each note with the <em>claim it makes</em>, not the topic it's about. The title should be a sentence you'd say out loud.</p>
+
+    <div class="two-col">
+      <div class="col-card">
+        <h4>Don't</h4>
+        <ul>
+          <li>"Pricing"</li>
+          <li>"Notes on pricing article"</li>
+          <li>"Meeting 2026-05-14"</li>
+          <li>"Idea about onboarding"</li>
+        </ul>
+      </div>
+      <div class="col-card">
+        <h4>Do</h4>
+        <ul>
+          <li>"Anchor pricing only works when the anchor is plausible"</li>
+          <li>"Free trials beat freemium for B2B SaaS under $100/mo"</li>
+          <li>"Onboarding completion rates collapse after step 4"</li>
+          <li>"Pricing pages with 3 tiers convert better than 4"</li>
+        </ul>
+      </div>
+    </div>
+
+    <p>A vault of well-titled atomic notes feels like a personal Wikipedia &mdash; you scan a list of titles and each one is a complete thought.</p>
+
+    <div class="card card-sage">
+      <div class="card-label">HOW AI HELPS</div>
+      <p>Modern AI tools are <em>much</em> better at retrieval over atomic notes than over long ones. A 60-line note about a meeting embeds as one fuzzy average. Six 10-line atomic notes embed as six sharp, distinct meanings. Semantic search returns the relevant one, not a blob.</p>
+    </div>
+  </div>
+
+  <div id="p-daily" class="sub-panel">
+    <h2>Daily notes</h2>
+    <p>Every day, a new note dated <code>YYYY-MM-DD</code>. Everything you capture during the day lands there by default. It is the inbox, the journal, the meeting log, the to-do list, the scratch pad &mdash; all in one place.</p>
+
+    <h3>Why this works</h3>
+    <p>Because the question "where should I put this?" has a default answer (today's note), capture friction drops to near zero. Refile later, during a weekly review. Until then, today is the cheapest possible home.</p>
+
+    <div class="code">
+      <div class="code-label">A DAY IN A DAILY NOTE</div>
+      <pre><span class="c-com"># 2026-05-24 &mdash; Sunday</span>
+
+<span class="c-acc">## Morning</span>
+- Coffee with Priya. She said <span class="c-str">"the moat is in the prompt,
+  not the model"</span> &mdash; capture as atomic note.
+- Walk: idea for [[Athenaeum]] &mdash; auto-extract action items
+  from any meeting note tagged #call.
+
+<span class="c-acc">## Reading</span>
+- Read <span class="c-str">"The Bitter Lesson"</span> &mdash; Sutton, 2019.
+  [[General methods that scale always win]]
+- <span class="c-str">"Compounding knowledge"</span> &mdash; Morgan Housel.
+
+<span class="c-acc">## Done</span>
+- [x] Ship pricing-page draft
+- [x] Reply to Tom
+- [ ] Schedule physio
+</pre>
+    </div>
+
+    <h3>The link-out move</h3>
+    <p>When something in today's note deserves its own atomic note, you create the new note and replace the inline mention with a <code>[[link]]</code>. The daily note becomes a thin index pointing to the lasting stuff. This is how a daily-notes vault stays useful at year 3 instead of being 1,095 disconnected logs.</p>
+
+    <p>Reflect, Roam, Logseq, and most Obsidian setups have daily notes as a first-class feature. In Notion, you'd build a database with a "Date" property and a template.</p>
+  </div>
+
+  <div id="p-link" class="sub-panel">
+    <h2>Linked thinking</h2>
+    <p>The premise: <em>the connections between notes are more valuable than the notes themselves</em>. Most insight is recombination &mdash; you notice that a pricing article from 2024, a customer call from this week, and a chapter you read last month are all making the same point. A linked vault makes those collisions visible.</p>
+
+    <h3>Two mechanics</h3>
+    <ul>
+      <li><strong>Bidirectional links</strong> &mdash; in Obsidian, Roam, Reflect, Logseq, you write <code>[[Anchor pricing only works when the anchor is plausible]]</code> inside any note, and the target note automatically shows that link in its "Linked mentions" panel. You can walk from any note to everything that references it.</li>
+      <li><strong>Map-of-content notes (MOCs)</strong> &mdash; a special note that's just a curated index of links to other notes on a theme. Think of it as a dynamic outline. "Pricing &mdash; MOC" links to every useful pricing note in your vault, grouped by sub-theme. Maintained by hand, updated as your thinking evolves.</li>
+    </ul>
+
+    <h3>What this looks like over time</h3>
+    <p>After six months of disciplined linking, you can drop into a project and find that ten of your existing notes are already relevant. After two years, the vault starts surprising you &mdash; the graph view will show clusters of ideas you didn't realise belonged together.</p>
+
+    <div class="card">
+      <div class="card-label">WHAT AI ADDS</div>
+      <p>Semantic-search plugins (Smart Connections in Obsidian, "related notes" in Mem, "suggested links" in Reflect) propose links you didn't make manually. Treat them as a starting point &mdash; review the suggestions, accept the good ones, ignore the bad ones. The act of judging keeps you in the loop, which is the whole point of having a brain at all.</p>
+    </div>
+  </div>
+
+  <div id="p-rag" class="sub-panel">
+    <h2>RAG-on-notes</h2>
+    <p>RAG stands for <strong>Retrieval-Augmented Generation</strong>. It's the technique that lets a model "know" your notes without being retrained on them. Every AI Second Brain tool uses some flavour of it under the hood. Understanding the four steps lets you debug when it goes wrong.</p>
+
+    <ol>
+      <li><strong>Chunk</strong> &mdash; split each note into pieces small enough to fit in a model's context. Usually 200&ndash;500 words per chunk, with some overlap.</li>
+      <li><strong>Embed</strong> &mdash; convert each chunk into a vector (a long list of numbers) using an embedding model. Chunks with similar meaning get similar vectors.</li>
+      <li><strong>Retrieve</strong> &mdash; when you ask a question, embed the question the same way, then find the chunks whose vectors are nearest. Top-5 or top-10 chunks are typical.</li>
+      <li><strong>Generate</strong> &mdash; stuff those chunks into a prompt with your question, send to an LLM, get a grounded answer. Cite the chunks.</li>
+    </ol>
+
+    <div class="code">
+      <div class="code-label">THE RAG PROMPT, IN PLAIN ENGLISH</div>
+      <pre>You are answering questions about David's personal notes.
+
+Use ONLY the notes provided below to answer.
+If the answer isn't in the notes, say so &mdash; don't guess.
+Cite the note title for each claim you make.
+
+NOTES:
+[chunk 1] ...
+[chunk 2] ...
+[chunk 3] ...
+
+QUESTION: {what the user just asked}
+</pre>
+    </div>
+
+    <h3>Why RAG fails (and what to do)</h3>
+    <table class="matrix">
+      <thead>
+        <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Wrong answer, confidently</td><td>Retrieval missed the relevant chunk; the model invented one.</td><td>Increase top-k. Add a "say I don't know" instruction.</td></tr>
+        <tr><td>Right idea, wrong note cited</td><td>Two notes are semantically close.</td><td>Use better titles. Add metadata filters (date, tag).</td></tr>
+        <tr><td>Generic answer, no specifics</td><td>Chunks too small, lost context.</td><td>Increase chunk size or add overlap.</td></tr>
+        <tr><td>Misses obvious recent note</td><td>You haven't re-indexed since adding it.</td><td>Index on save, or run a nightly cron.</td></tr>
+      </tbody>
+    </table>
+
+    <p>Off-the-shelf tools hide all of this from you. That's fine until it isn't &mdash; when something goes wrong, knowing the loop tells you which knob to turn.</p>
+  </div>
+
+  <div id="p-prog" class="sub-panel">
+    <h2>Progressive summarisation</h2>
+    <p>Forte's own contribution to note-craft. The idea: raw notes are too long to re-read. So distil them in passes, each pass leaving the previous content intact.</p>
+
+    <ol>
+      <li><strong>Layer 1</strong> &mdash; the raw capture, however long.</li>
+      <li><strong>Layer 2</strong> &mdash; <strong>bold</strong> the sentences that carry the load.</li>
+      <li><strong>Layer 3</strong> &mdash; <mark style="background: rgba(201, 169, 97, 0.3); padding: 0 4px;">highlight</mark> the most important phrases within the bolded sentences.</li>
+      <li><strong>Layer 4</strong> &mdash; an executive summary at the top, written in your own words.</li>
+      <li><strong>Layer 5</strong> &mdash; the remix: this note becomes raw material for something new you're making.</li>
+    </ol>
+
+    <p>You don't do every layer for every note. Apply layer 2 when you're filing. Layer 3 when you re-read. Layer 4 only when the note is clearly useful. Layer 5 is when the note has earned its keep.</p>
+
+    <h3>The AI assist</h3>
+    <p>Layers 2 and 4 are now one-prompt jobs in any of the tool families above. "Highlight the load-bearing sentences" or "give me a one-paragraph summary at the top." Layer 3 still benefits from a human eye &mdash; the AI tends to highlight what's grammatically central, not what's <em>important to you</em>.</p>
+
+    <div class="pull">
+      "The cost of capture is paid by the future you who has to find it."
+      <cite>&mdash; Athenaeum, 2026</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ================== TAB 4: WORKFLOWS ================== -->
+<section id="workflows" class="tab-panel">
+  <div class="section-mark">&sect;04 / WORKFLOWS</div>
+  <h1 class="hero">THE ROUTINES<br>THAT <em>KEEP IT ALIVE.</em></h1>
+  <p class="lede">A Second Brain isn't a thing you build &mdash; it's a habit you keep. These four workflows are the recurring rhythms that turn a tool into a working system. Most people who give up on their Second Brain do so because they had patterns but no rhythm.</p>
+
+  <div class="sub-tabs" data-group="wf">
+    <button class="sub-tab active" onclick="switchSub('wf', 'w-daily', this)">Daily Capture</button>
+    <button class="sub-tab" onclick="switchSub('wf', 'w-week', this)">Weekly Review</button>
+    <button class="sub-tab" onclick="switchSub('wf', 'w-proj', this)">Project Work</button>
+    <button class="sub-tab" onclick="switchSub('wf', 'w-res', this)">Research Synthesis</button>
+  </div>
+
+  <div id="w-daily" class="sub-panel active">
+    <h2>The daily capture loop</h2>
+    <p>Three touch-points per day, ten seconds each. Not a system, a reflex.</p>
+
+    <h3>Morning &mdash; intention</h3>
+    <p>Open today's daily note. Write three lines: what you're working on, what would make the day a win, what could derail it. Five minutes of friction now buys you focus for eight hours.</p>
+
+    <h3>Through the day &mdash; capture</h3>
+    <p>Every thought worth keeping goes into today's note or your inbox. Use the lightest tool to hand &mdash; voice memo on a walk, hotkey at the desk, browser clipper for an article. Do not stop to categorise. Do not stop to format. The format is "any sentence."</p>
+
+    <h3>Evening &mdash; close-out</h3>
+    <p>Five minutes. Skim today's note. Anything that became a real thought? Promote it to its own atomic note and replace the inline mention with a link. Anything that's a task? Move it to wherever you keep tasks. Tomorrow's note is created automatically.</p>
+
+    <div class="card">
+      <div class="card-label">THE 90-SECOND VERSION</div>
+      <p>If you can't do three touch-points, do one: the evening close-out. Even ninety seconds of "what was worth keeping today?" turns a daily-notes vault from a log into a memory.</p>
+    </div>
+  </div>
+
+  <div id="w-week" class="sub-panel">
+    <h2>The weekly review</h2>
+    <p>The single highest-leverage ritual in any Second Brain. Twenty to forty minutes once a week. Skip it and the vault rots in slow motion; do it and the vault gets sharper every week.</p>
+
+    <h3>The five passes</h3>
+    <ol>
+      <li><strong>Inbox sweep</strong> &mdash; every note captured this week that doesn't have a home. Read each one. Promote to an atomic note, link into an existing one, refile into PARA, or delete. The inbox ends at zero.</li>
+      <li><strong>Project review</strong> &mdash; open the folder for each active project. What moved? What's next? Anything completed? Anything that should be archived?</li>
+      <li><strong>Area check</strong> &mdash; the standing responsibilities. Anything slipping? Anything to capture as a new project?</li>
+      <li><strong>Distil one note</strong> &mdash; pick one note that's been hanging around without progressive summarisation. Bold the load-bearing sentences. Write a one-line summary at the top. Earn its keep.</li>
+      <li><strong>Plan the week</strong> &mdash; based on everything above, what are the 3&ndash;5 things that matter Monday? Write them in next Monday's daily note in advance.</li>
+    </ol>
+
+    <div class="card card-sage">
+      <div class="card-label">PROMPT TO TRY</div>
+      <p>At the end of your review, ask your AI tool: <em>"What in my notes this week suggests a problem I haven't named yet?"</em> The model is shockingly good at spotting recurring complaints, half-finished thoughts, or themes you've circled around three times. Treat the answer as a hypothesis, not a verdict.</p>
+    </div>
+  </div>
+
+  <div id="w-proj" class="sub-panel">
+    <h2>Project work</h2>
+    <p>When a project lands on your desk, the Second Brain is your unfair advantage &mdash; you've probably already half-thought about it, half-read about it, or half-built it. The trick is to find that half before you start the other half.</p>
+
+    <h3>The kickoff move</h3>
+    <ol>
+      <li>Create the project folder in <strong>PARA &rarr; Projects</strong> with a clear name and a deadline.</li>
+      <li>Inside, create one note named <code>00 &mdash; Brief</code> &mdash; the goal, the constraints, the deliverable, the deadline. One page max.</li>
+      <li>Ask your AI tool: <em>"What in my notes is relevant to this brief?"</em> Drop the matches into a note called <code>01 &mdash; Prior</code>. Link, don't copy.</li>
+      <li>Open NotebookLM or your tool of choice and dump in any external sources you'll need to read &mdash; PDFs, articles, transcripts. Let the AI summarise them while you do other work.</li>
+      <li>Start a working note: <code>02 &mdash; Decisions</code>. Every meaningful choice gets a line here. Future-you will thank you.</li>
+    </ol>
+
+    <h3>The mid-project move</h3>
+    <p>Every few days, ask the assistant: <em>"What have we decided so far on [project]? What's still open?"</em> The model will read your decisions log and tell you. You will be surprised how often you'd already decided something and forgotten.</p>
+
+    <h3>The closeout</h3>
+    <p>When the project ends, two more notes:</p>
+    <ul>
+      <li><code>99 &mdash; Postmortem</code>: what worked, what didn't, what you'd do differently. Three bullets each. Honest. AI can scan your decisions log and propose a first draft.</li>
+      <li><code>99 &mdash; Reusables</code>: any artefact someone else might want next time. The brief template, the survey design, the prompt that finally worked, the spreadsheet you built.</li>
+    </ul>
+    <p>Then the whole folder moves to <strong>Archives</strong>. It's not deleted. It's the corpus your future projects retrieve from.</p>
+  </div>
+
+  <div id="w-res" class="sub-panel">
+    <h2>Research synthesis</h2>
+    <p>You have to learn a new domain in a hurry: a competitor, a technical concept, a market, a regulation. The pre-AI version of this is a slow accumulation of reading. The 2026 version is faster but only if you have a workflow.</p>
+
+    <h3>The funnel</h3>
+    <ol>
+      <li><strong>Cast wide</strong> &mdash; open a notebook in NotebookLM (or a project in your tool of choice). Drop in ten to fifty sources: the best articles, papers, podcasts, YouTube transcripts. Don't read any of them.</li>
+      <li><strong>Get the lay of the land</strong> &mdash; ask the notebook for: an executive summary, a glossary of terms, a list of the major debates, the most-cited sources, the strongest argument for each side.</li>
+      <li><strong>Listen on a walk</strong> &mdash; generate an Audio Overview. Twenty minutes of two-way discussion is a remarkably efficient on-ramp.</li>
+      <li><strong>Read what matters</strong> &mdash; <em>now</em> read the three or four sources the summary flagged as load-bearing. Read them carefully.</li>
+      <li><strong>Capture atomic claims</strong> &mdash; back in your vault, write atomic notes for the claims you want to remember. Link to source.</li>
+      <li><strong>Form a view</strong> &mdash; write your own one-page synthesis. What do you actually think? Use your AI tool as a sparring partner: <em>"Here's my take. What's the strongest counter?"</em></li>
+    </ol>
+
+    <div class="card card-brass">
+      <div class="card-label">THE TRAP</div>
+      <p>It's tempting to stop at step 2 and feel briefed. You're not. AI summaries are excellent at "what the sources say" and weak at "what's true." If you skip the read-carefully step, you'll repeat the model's confident misreadings. Use AI to scope, then do the reading.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================== TAB 5: THE BUILD ================== -->
+<section id="build" class="tab-panel">
+  <div class="section-mark">&sect;05 / THE BUILD</div>
+  <h1 class="hero">PROJECT ATHENAEUM,<br><em>A</em> TO <em class="hero-2">Z.</em></h1>
+  <p class="lede">A full worked example. Maya is a senior product designer at a fintech startup. She reads a lot, takes a lot of meetings, and forgets too much of it. She has two hours on a Saturday and a budget of zero. She is going to build a working personal AI Second Brain by Sunday night.</p>
+
+  <div class="az-intro">
+    <h3>What Maya is building</h3>
+    <p>Her stack will be <strong>Obsidian (free) + Smart Connections (free) + Readwise Reader ($9.99/mo) + Claude.ai (her existing subscription)</strong>. Local-first, her notes never leave her laptop except when she chooses to chat with them. By Sunday night she'll have: a working vault, a capture habit that survives Monday, a daily-notes routine, semantic search over everything she's saved, and a weekly review on the calendar.</p>
+    <p>Click each step to expand.</p>
+  </div>
+
+  <div class="az-list">
+
+    <div class="az-item" onclick="toggleAZ(this)">
+      <div class="az-head">
+        <span class="az-step">STEP 01</span>
+        <span class="az-title">Decide what "done" looks like, in one sentence.</span>
+        <span class="az-chev">+</span>
+      </div>
+      <div class="az-body">
+        <p>Before installing anything, Maya writes the goal on a sticky note: <em>"By next Sunday, I want a system I open every morning, capture into every day, and can ask questions of."</em> That's it. Not a knowledge graph, not a Zettelkasten, not a "second brain in the cloud." Three verbs: open, capture, ask. Everything else is decoration.</p>
+        <p>This sentence is the test for every later decision. Does this plugin help me open, capture, or ask? If no, skip it.</p>
+      </div>
+    </div>
+
+    <div class="az-item" onclick="toggleAZ(this)">
+      <div class="az-head">
+        <span class="az-step">STEP 02</span>
+        <span class="az-title">Install Obsidian and create the vault.</span>
+        <span class="az-chev">+</span>
+      </div>
+      <div class="az-body">
+        <p>Download Obsidian from obsidian.md. On first launch it asks where to keep the vault. Maya picks a folder in iCloud Drive (<code>~/iCloud/Athenaeum</code>) so it syncs across her Mac and iPhone for free. She names the vault <strong>Athenaeum</strong>.</p>
+        <p>Inside the vault she creates four folders &mdash; the PARA backbone:</p>
+        <div class="code">
+          <div class="code-label">VAULT STRUCTURE</div>
+          <pre>Athenaeum/
+&boxv;&mdash; 00 Inbox/
+&boxv;&mdash; 10 Projects/
+&boxv;&mdash; 20 Areas/
+&boxv;&mdash; 30 Resources/
+&boxv;&mdash; 40 Archives/
+&boxv;&mdash; 90 Daily/
+&boxur;&mdash; 99 Meta/
+</pre>
+        </div>
+        <p>The two-digit prefix is so they sort in this order. <strong>Inbox</strong> is for raw captures with no home yet. <strong>Daily</strong> is for date-stamped notes. <strong>Meta</strong> is for templates and the vault's own README. That's the whole structure. She could refine it later, but won't.</p>
+      </div>
+    </div>
+
+    <div class="az-item" onclick="toggleAZ(this)">
+      <div class="az-head">
+        <span class="az-step">STEP 03</span>
+        <span class="az-title">Turn on Daily Notes and write a template.</span>
+        <span class="az-chev">+</span>
+      </div>
+      <div class="az-body">
+        <p>In Settings &rarr; Core Plugins, Maya enables <strong>Daily Notes</strong>. She sets the date format to <code>YYYY-MM-DD</code> and the folder to <code>90 Daily</code>. She creates a template at <code>99 Meta/Daily-Template.md</code>:</p>
+        <div class="code">
+          <div class="code-label">99 Meta / Daily-Template.md</div>
+          <pre><span class="c-com"># {{date:dddd}} &mdash; {{date:YYYY-MM-DD}}</span>
+
+<span class="c-acc">## Intent</span>
+- One thing that would make today a win:
+- One thing that could derail it:
+
+<span class="c-acc">## Capture</span>
+
+
+<span class="c-acc">## Done</span>
+- [ ]
+</pre>
+        </div>
+        <p>She points Daily Notes to this template. Now every morning, a new note appears with the scaffolding ready. The cursor goes under <strong>Capture</strong> and stays there all day.</p>
+      </div>
+    </div>
+
+    <div class="az-item" onclick="toggleAZ(this)">
+      <div class="az-head">
+        <span class="az-step">STEP 04</span>
+        <span class="az-title">Make capture fast on the phone.</span>
+        <span class="az-chev">+</span>
+      </div>
+      <div class="az-body">
+        <p>On her iPhone, Maya installs the Obsidian app (it sees the iCloud vault automatically). She uses iOS Shortcuts to create a shortcut called <strong>Quick Capture</strong> that:</p>
+        <ol>
+          <li>Asks for text input (or accepts voice)</li>
+          <li>Appends it &mdash; with a timestamp &mdash; to today's daily note under <strong>Capture</strong></li>
+          <li>Closes</li>
+        </ol>
+        <p>She adds the shortcut to her Lock Screen and Control Centre. Now any thought, anywhere, is one tap and ten seconds from being saved. Voice dictation handles the "I'm driving and just had an idea" case.</p>
+        <div class="card">
+          <div class="card-label">WHY THIS MATTERS</div>
+          <p>Maya has tried four Second Brain tools before. Two of them died because capture took too many steps. The Lock Screen shortcut is the single most important install of the weekend.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="az-item" onclick="toggleAZ(this)">
+      <div class="az-head">
+        <span class="az-step">STEP 05</span>
+        <span class="az-title">Wire up reading via Readwise Reader.</span>
+        <span class="az-chev">+</span>
+      </div>
+      <div class="az-body">
+        <p>Maya signs up for Readwise Reader ($9.99/mo). She forwards her existing Kindle highlights and Instapaper queue in. She installs the Readwise browser extension and the Readwise Reader iOS app. Now anything she reads &mdash; PDF, web article, email newsletter &mdash; lands in one queue, and any sentence she highlights syncs nightly into her vault.</p>
+        <p>In Obsidian, she installs the <strong>Readwise Official</strong> community plugin and points it at the <code>30 Resources/Highlights</code> folder. Each source gets one note, with all her highlights and any handwritten notes underneath. This becomes the raw material for atomic notes during her weekly review.</p>
+      </div>
+    </div>
+
+    <div class="az-item" onclick="toggleAZ(this)">
+      <div class="az-head">
+        <span class="az-step">STEP 06</span>
+        <span class="az-title">Install Smart Connections for semantic search.</span>
+        <span class="az-chev">+</span>
+      </div>
+      <div class="az-body">
+        <p>In Obsidian &rarr; Community Plugins, Maya installs <strong>Smart Connections</strong>. On first run it embeds every note in her vault locally &mdash; nothing leaves her laptop. (It supports cloud embedding too, but she doesn't enable it.) The first index takes about ten minutes for her 600 highlight notes from Readwise.</p>
+        <p>Now the Smart Connections sidebar shows, for any note she opens, the most semantically-similar other notes &mdash; even if they don't share a single keyword. She tests it on a note about pricing experiments and is immediately served three notes she'd forgotten she wrote.</p>
+        <div class="card card-sage">
+          <div class="card-label">THE MAGIC MOMENT</div>
+          <p>This is the moment Maya understands what an AI Second Brain is for. The model isn't doing the thinking &mdash; she is. But the model is putting the right material in front of her at the right time, which is most of what librarians get paid for.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="az-item" onclick="toggleAZ(this)">
+      <div class="az-head">
+        <span class="az-step">STEP 07</span>
+        <span class="az-title">Add a chat layer via Smart Connections or Copilot.</span>
+        <span class="az-chev">+</span>
+      </div>
+      <div class="az-body">
+        <p>Smart Connections includes a chat view that runs over her vault. She enables it and points it at her Claude API key (she already pays for Claude.ai and grabs an API key for a few dollars of usage credit). Now she can ask the vault questions:</p>
+        <div class="code">
+          <div class="code-label">FIRST REAL QUESTIONS</div>
+          <pre>&gt; What have I written about onboarding completion rates?
+
+&gt; Summarise everything I've highlighted about pricing
+  psychology in the last six months.
+
+&gt; Find the article I read about &quot;the moat is the prompt&quot;
+  &mdash; I think it was sometime in March.
+</pre>
+        </div>
+        <p>All three return useful, cited answers in seconds. The third one would have taken her twenty minutes of Cmd-F before.</p>
+        <p>Alternative she considered: the <strong>Copilot for Obsidian</strong> plugin offers a richer chat UI and supports more models. Either works. She picks Smart Connections because it's already installed and she doesn't want to make decisions today.</p>
+      </div>
+    </div>
+
+    <div class="az-item" onclick="toggleAZ(this)">
+      <div class="az-head">
+        <span class="az-step">STEP 08</span>
+        <span class="az-title">Write three real atomic notes.</span>
+        <span class="az-chev">+</span>
+      </div>
+      <div class="az-body">
+        <p>Maya picks three highlights she actually believes in and writes them up as atomic notes in <code>30 Resources/</code>, one idea each. She names them as claims:</p>
+        <ul>
+          <li><strong>Anchor pricing only works when the anchor is plausible</strong> &mdash; with the source highlight, her own one-line take, and a link back to the Readwise source.</li>
+          <li><strong>Onboarding completion collapses after step four</strong> &mdash; with a screenshot and a link to the article.</li>
+          <li><strong>Most insight is recombination, not invention</strong> &mdash; with two examples from her own work.</li>
+        </ul>
+        <p>Each note is under 100 words. The act of writing them tells her what she actually thinks. Future searches will return them sharply rather than as part of a 2,000-word highlight dump.</p>
+      </div>
+    </div>
+
+    <div class="az-item" onclick="toggleAZ(this)">
+      <div class="az-head">
+        <span class="az-step">STEP 09</span>
+        <span class="az-title">Set up a weekly review on the calendar.</span>
+        <span class="az-chev">+</span>
+      </div>
+      <div class="az-body">
+        <p>Sunday, 6&ndash;6:30&thinsp;pm, recurring. The calendar invite links straight to a note in her vault called <code>99 Meta/Weekly-Review.md</code> with the five passes from <strong>Workflows &rarr; Weekly Review</strong>. She'll iterate this template over time. The important thing is that the appointment exists, before motivation runs out.</p>
+        <div class="card card-brass">
+          <div class="card-label">REALISM</div>
+          <p>Maya will skip the weekly review at least once in the first month. That's fine. She doesn't restart from scratch &mdash; she just does the next one. Streaks are a trap; consistency-over-quarters is the goal.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="az-item" onclick="toggleAZ(this)">
+      <div class="az-head">
+        <span class="az-step">STEP 10</span>
+        <span class="az-title">Run a real research task end-to-end.</span>
+        <span class="az-chev">+</span>
+      </div>
+      <div class="az-body">
+        <p>Maya has a real assignment Monday: scope a redesign of the in-app referral flow. She uses the new system to do it.</p>
+        <ol>
+          <li>Creates <code>10 Projects/2026-Q2 Referral Redesign/</code> with <code>00 &mdash; Brief</code>.</li>
+          <li>Asks the chat: <em>"What in my notes is relevant to viral loops, referrals, or growth experiments?"</em> &mdash; pastes the links into <code>01 &mdash; Prior</code>.</li>
+          <li>Opens NotebookLM in her browser, dumps in five articles, two papers, and one YouTube transcript on referral mechanics. Generates a 12-minute Audio Overview, listens on her evening walk.</li>
+          <li>Tuesday morning she reads two of the sources carefully and writes three new atomic notes.</li>
+          <li>Wednesday she starts <code>02 &mdash; Decisions</code> as she sketches.</li>
+        </ol>
+        <p>By Friday she has a referral-flow proposal she'd have spent two more weeks on without the brain. More importantly, the work is <em>in</em> the brain &mdash; next quarter's project will retrieve it for free.</p>
+      </div>
+    </div>
+
+    <div class="az-item" onclick="toggleAZ(this)">
+      <div class="az-head">
+        <span class="az-step">STEP 11</span>
+        <span class="az-title">Don't add anything else for 30 days.</span>
+        <span class="az-chev">+</span>
+      </div>
+      <div class="az-body">
+        <p>Maya is a tinkerer. The temptation is to install fifteen more plugins, build a Dataview dashboard, design custom CSS, set up an automated daily journal prompt. She doesn't.</p>
+        <p>For thirty days she only uses what she has. Capture, daily notes, weekly review, occasional chat. Anything she <em>genuinely</em> misses goes on a list. After thirty days she reviews the list. Most items have evaporated. The remaining two or three get added &mdash; deliberately.</p>
+        <div class="card">
+          <div class="card-label">THE PRINCIPLE</div>
+          <p>The hardest part of running a Second Brain is doing nothing exciting to it. Tooling churn is the most common failure mode after capture friction. Boring vaults survive.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="az-item" onclick="toggleAZ(this)">
+      <div class="az-head">
+        <span class="az-step">STEP 12</span>
+        <span class="az-title">Plan the upgrade path.</span>
+        <span class="az-chev">+</span>
+      </div>
+      <div class="az-body">
+        <p>After 90 days, Maya re-evaluates. The vault has 1,200 notes. Smart Connections still indexes locally fine. The chat is helpful 80% of the time. Three honest questions:</p>
+        <ul>
+          <li><strong>Is anything missing?</strong> She wants better OCR for the photos of whiteboards she snaps in meetings. Adds the <strong>Vision</strong> plugin or a custom shortcut.</li>
+          <li><strong>Is anything decaying?</strong> The Inbox folder has 50 stale notes. She schedules a "deep clean" hour and works through them.</li>
+          <li><strong>Is anything overbuilt?</strong> She enabled an automated reading-time tracker plugin and never looked at the output. She removes it.</li>
+        </ul>
+        <p>Because the substrate is plain Markdown, every change is reversible. She could switch from Obsidian to Logseq tomorrow without losing a single note. That's the upgrade path: the tool can change; the notes are forever.</p>
+
+        <hr class="rule" />
+        <p style="text-align: center; font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; color: var(--terracotta); text-transform: uppercase;">End of Project Athenaeum</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================== TAB 6: REFERENCE ================== -->
+<section id="reference" class="tab-panel">
+  <div class="section-mark">&sect;06 / REFERENCE</div>
+  <h1 class="hero">THE <em>BACK</em><br>MATTER.</h1>
+  <p class="lede">Glossary, tool matrix, cost and privacy breakdown, and the reading you'd actually benefit from after this guide. Bookmark this tab.</p>
+
+  <div class="sub-tabs" data-group="ref">
+    <button class="sub-tab active" onclick="switchSub('ref', 'r-gloss', this)">Glossary</button>
+    <button class="sub-tab" onclick="switchSub('ref', 'r-matrix', this)">Tool Matrix</button>
+    <button class="sub-tab" onclick="switchSub('ref', 'r-priv', this)">Costs &amp; Privacy</button>
+    <button class="sub-tab" onclick="switchSub('ref', 'r-read', this)">Further Reading</button>
+  </div>
+
+  <div id="r-gloss" class="sub-panel active">
+    <h2>Glossary</h2>
+    <div class="glossary">
+      <div class="gloss-item">
+        <div class="gloss-term">Atomic note</div>
+        <div class="gloss-def">A note containing one idea, claim, or fact, with a title that reads as a complete sentence. The unit of reuse in a Zettelkasten-style vault.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Backlink</div>
+        <div class="gloss-def">A reverse pointer. If note A links to note B, B's "Backlinks" panel automatically lists A. Lets you walk the graph in both directions.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">BASB</div>
+        <div class="gloss-def">"Building a Second Brain" &mdash; Tiago Forte's methodology and book (2022). Introduced CODE and PARA to a wider audience.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Capture</div>
+        <div class="gloss-def">The act of getting something out of your head and into the system. The first letter of CODE.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Chunk</div>
+        <div class="gloss-def">A piece of a note small enough to embed and retrieve cleanly. Usually 200&ndash;500 words. RAG works at the chunk level, not the note level.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">CODE</div>
+        <div class="gloss-def">Capture, Organise, Distill, Express. Forte's four-step loop. Most failures happen at Distill and Express.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Daily note</div>
+        <div class="gloss-def">A new note auto-created each day, date-stamped, used as the default destination for the day's captures.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Embedding</div>
+        <div class="gloss-def">A vector (long list of numbers) representing the meaning of a chunk of text. Two chunks with similar meaning have similar vectors.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">MOC</div>
+        <div class="gloss-def">Map of Content. A curated index note that links to other notes on a theme. Hand-maintained; updated as your thinking evolves.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">PARA</div>
+        <div class="gloss-def">Projects, Areas, Resources, Archives. A four-bucket scheme for organising notes by actionability.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">PKM</div>
+        <div class="gloss-def">Personal Knowledge Management. The broader discipline a Second Brain is a tool for.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Progressive summarisation</div>
+        <div class="gloss-def">Distilling a note in passes &mdash; bold, then highlight, then summary &mdash; so future-you can grasp the value in seconds.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">RAG</div>
+        <div class="gloss-def">Retrieval-Augmented Generation. Pulling relevant chunks from your notes and feeding them to a language model so it can answer questions about them without being retrained.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Semantic search</div>
+        <div class="gloss-def">Search by meaning rather than keyword. The query "what did I think about onboarding friction" matches notes that never used those exact words.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Vault</div>
+        <div class="gloss-def">The folder (or workspace) where all your notes live. In Obsidian, a literal folder of Markdown files.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Vector store</div>
+        <div class="gloss-def">A database that indexes embeddings and returns nearest neighbours for a query. Chroma, Qdrant, LanceDB, pgvector are common choices.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Zettelkasten</div>
+        <div class="gloss-def">German for "slip-box." A note-taking method &mdash; popularised by Niklas Luhmann &mdash; built on atomic notes connected by explicit links.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="r-matrix" class="sub-panel">
+    <h2>Tool matrix (2026)</h2>
+    <p>Snapshot of the field as of May 2026. Features change &mdash; always check the tool's site before committing.</p>
+
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Best at</th>
+          <th>Weakness</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tool-name">Notion</td>
+          <td>All-in-one</td>
+          <td>Free / $10 / +$10 AI</td>
+          <td>Teams already on Notion; databases everywhere</td>
+          <td>Capture friction; structure procrastination</td>
+        </tr>
+        <tr>
+          <td class="tool-name">Mem</td>
+          <td>AI-native</td>
+          <td>$14.99/mo</td>
+          <td>People who refuse to organise; fastest capture</td>
+          <td>Priciest; smaller community; works less well on small vaults</td>
+        </tr>
+        <tr>
+          <td class="tool-name">Obsidian</td>
+          <td>Linked-thought</td>
+          <td>Free / Sync $4</td>
+          <td>Ownership; plugin ecosystem; longevity</td>
+          <td>Blank-slate paralysis; you're the sysadmin</td>
+        </tr>
+        <tr>
+          <td class="tool-name">Reflect</td>
+          <td>Linked-thought</td>
+          <td>$10/mo</td>
+          <td>End-to-end encryption; polished daily-notes</td>
+          <td>Closed ecosystem; no plugins; smaller community</td>
+        </tr>
+        <tr>
+          <td class="tool-name">Roam</td>
+          <td>Linked-thought</td>
+          <td>$15/mo</td>
+          <td>Pioneered backlinks; loyal power-user base</td>
+          <td>Slow updates; AI features lag</td>
+        </tr>
+        <tr>
+          <td class="tool-name">Logseq</td>
+          <td>Linked-thought</td>
+          <td>Free</td>
+          <td>Open-source; outliner-style; local-first</td>
+          <td>Smaller plugin pool than Obsidian</td>
+        </tr>
+        <tr>
+          <td class="tool-name">RemNote</td>
+          <td>Notes + flashcards</td>
+          <td>Free / $8</td>
+          <td>Study-heavy users; spaced repetition built in</td>
+          <td>Less general-purpose than Obsidian</td>
+        </tr>
+        <tr>
+          <td class="tool-name">NotebookLM</td>
+          <td>Research</td>
+          <td>Free / Plus $20</td>
+          <td>Deep dives into a finite source set; Audio Overviews</td>
+          <td>Siloed notebooks; not a long-term vault</td>
+        </tr>
+        <tr>
+          <td class="tool-name">Readwise + Reader</td>
+          <td>Read &amp; sync</td>
+          <td>$9.99/mo</td>
+          <td>Funnelling highlights from everything you read into your vault</td>
+          <td>Not a vault itself; another subscription</td>
+        </tr>
+        <tr>
+          <td class="tool-name">Custom RAG</td>
+          <td>Build-your-own</td>
+          <td>Time + API/electricity</td>
+          <td>Privacy; full control; learning</td>
+          <td>Maintenance burden; you're the support team</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="r-priv" class="sub-panel">
+    <h2>Costs &amp; privacy</h2>
+
+    <h3>Where your notes actually go</h3>
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>Storage</th>
+          <th>What goes to the LLM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="tool-name">Notion + AI</td><td>Notion cloud (US)</td><td>Selected blocks; AI Q&amp;A reads workspace contents on demand</td></tr>
+        <tr><td class="tool-name">Mem</td><td>Mem cloud</td><td>Full notes used for AI features</td></tr>
+        <tr><td class="tool-name">Obsidian (no AI plugin)</td><td>Local folder</td><td>Nothing</td></tr>
+        <tr><td class="tool-name">Obsidian + Smart Connections (local)</td><td>Local folder</td><td>Nothing (embeddings run on your machine)</td></tr>
+        <tr><td class="tool-name">Obsidian + Copilot/cloud LLM</td><td>Local folder</td><td>Retrieved chunks sent to your chosen API at chat time</td></tr>
+        <tr><td class="tool-name">Reflect</td><td>Reflect cloud, E2E encrypted</td><td>Decrypted on device; AI calls relay through Reflect's servers</td></tr>
+        <tr><td class="tool-name">NotebookLM</td><td>Google cloud</td><td>All uploaded sources processed by Google's Gemini models</td></tr>
+        <tr><td class="tool-name">Custom RAG (Ollama)</td><td>Local</td><td>Nothing</td></tr>
+        <tr><td class="tool-name">Custom RAG (API)</td><td>Local</td><td>Retrieved chunks at chat time</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Cost breakdown for a year</h3>
+    <ul>
+      <li><strong>Free</strong> &mdash; Obsidian + Smart Connections (local embeddings) + occasional NotebookLM free tier. Best privacy-to-cost ratio in the market.</li>
+      <li><strong>~$120/year</strong> &mdash; Obsidian + Readwise Reader. The Maya setup.</li>
+      <li><strong>~$240/year</strong> &mdash; Notion + Notion AI <em>or</em> Reflect + Readwise.</li>
+      <li><strong>~$360/year</strong> &mdash; Mem + Readwise + NotebookLM Plus. The "AI-maxed" stack.</li>
+      <li><strong>Plus your time</strong> &mdash; a weekly review is 30 minutes &times; 50 weeks = 25 hours/year. This is the real cost. The subscriptions are noise.</li>
+    </ul>
+
+    <div class="card card-brass">
+      <div class="card-label">A WORD ON DATA TRAINING</div>
+      <p>By default, OpenAI and Anthropic API calls are <em>not</em> used to train their models. Web/chat interfaces are a different matter &mdash; check the specific product's policy. Mem and Notion may use anonymised data to improve features; opt out in settings if available. Reflect's encryption means even they can't read your notes. If your notes contain regulated information (HIPAA, GDPR-sensitive, attorney-client), default to local-only.</p>
+    </div>
+  </div>
+
+  <div id="r-read" class="sub-panel">
+    <h2>Further reading</h2>
+
+    <h3>Books worth your time</h3>
+    <ul>
+      <li><strong>Building a Second Brain</strong> &mdash; Tiago Forte (2022). The book that named the field. Read for CODE and PARA; the rest is supporting material.</li>
+      <li><strong>How to Take Smart Notes</strong> &mdash; S&ouml;nke Ahrens (2017). The serious case for the Zettelkasten method. Predates the AI era but ages beautifully.</li>
+      <li><strong>Getting Things Done</strong> &mdash; David Allen (2001, updated 2015). Not about notes but about the mental hygiene a Second Brain requires.</li>
+      <li><strong>A Mind for Numbers</strong> &mdash; Barbara Oakley (2014). On how memory and learning actually work. Useful context for what you're augmenting.</li>
+    </ul>
+
+    <h3>Articles &amp; talks</h3>
+    <ul>
+      <li>Andy Matuschak &mdash; <em>Evergreen notes</em>, on notes that grow rather than expire.</li>
+      <li>Maggie Appleton &mdash; <em>A brief history &amp; ethos of the digital garden</em>.</li>
+      <li>Anthropic &mdash; documentation on <em>retrieval-augmented generation</em> with Claude.</li>
+      <li>Simon Willison's blog &mdash; ongoing chronicling of practical RAG with small models.</li>
+      <li>Linus Lee &mdash; essays on tools for thought, particularly on semantic representations of notes.</li>
+    </ul>
+
+    <h3>Things to try after you finish this guide</h3>
+    <ol>
+      <li>Pick one tool from the matrix and commit to it for 30 days. Don't switch. Don't tinker.</li>
+      <li>Set a recurring weekly review on your calendar. Today.</li>
+      <li>Run Maya's research-synthesis workflow on something you've been meaning to learn. Notice how the on-ramp changes.</li>
+      <li>Build the 60-line local RAG from <strong>The Stack &rarr; Local &amp; Custom</strong>. Even if you don't use it, knowing how it works will demystify every commercial tool.</li>
+      <li>Re-read your favourite note from six months ago. Decide whether it's still worth keeping. Most aren't. That's healthy.</li>
+    </ol>
+
+    <hr class="rule" />
+
+    <p style="text-align: center; max-width: none; color: var(--ink-soft); font-style: italic;">A Second Brain is a long game. The point is not the system &mdash; the point is the work it lets you do.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <strong>THE ATHENAEUM</strong> &nbsp;/&nbsp; A FIELD GUIDE
+    </div>
+    <div>
+      VOL. 11 &nbsp;&middot;&nbsp; AI LEARNING SERIES &nbsp;&middot;&nbsp; 2026
+    </div>
+    <div>
+      SET IN YESEVA ONE, OUTFIT, &amp; AZERET MONO
+    </div>
+  </div>
+</footer>
+
+<script>
+  function switchTab(id, el) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function switchSub(group, id, el) {
+    // Find the sub-tabs container for this group
+    var container = el.closest('.sub-tabs');
+    var panelParent = container.parentElement;
+    container.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+    panelParent.querySelectorAll(':scope > .sub-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+  }
+
+  function toggleAZ(el) {
+    el.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
